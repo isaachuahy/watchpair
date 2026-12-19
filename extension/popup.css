@@ -1,0 +1,166 @@
+:root {
+  color-scheme: dark;
+  --ink:#101323;
+  --panel:#1c2138;
+  --line:#343b58;
+  --text:#f7f8fe;
+  --soft:#bdc5dc;
+  --mint:#93ebd3;
+  --iris:#b7acff;
+  --warning:#ffb9ad;
+  font-family:system-ui,sans-serif;
+  color:var(--text);
+  background:var(--ink);
+}
+* { box-sizing:border-box }
+[hidden], p:empty, #options:empty { display:none !important }
+body { width:400px; margin:0; font:400 14px/1.5 system-ui,sans-serif }
+header {
+  height:148px; position:relative; isolation:isolate;
+  background:#10132a url("cinema.webp") center / cover no-repeat;
+  display:flex; align-items:flex-start; justify-content:space-between; padding:13px 15px 0 21px;
+}
+header::before {
+  content:""; position:absolute; z-index:-1; inset:0;
+  background:linear-gradient(180deg, #080c20ab 0%, #080c2000 48%, #10132300 74%,var(--ink) 100%);
+}
+body[data-compact] header { height:64px; background-position:50% 4% }
+body[data-compact] header::before { background:linear-gradient(180deg, #090c1b80, var(--ink)) }
+.brand, .row, .space, .transport, button { display:flex; align-items:center }
+.brand { font-weight:680; height:36px; font-size:18px; letter-spacing:-.035em; gap:9px }
+.brand img { width:26px; height:26px }
+svg { display:block; flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8 }
+#help { background:#12152c9c; color:var(--text); border-radius:50%; width:36px; height:36px; min-height:0; padding:0 }
+#help:hover, #back:hover, #forward:hover { background:var(--line) }
+#help[aria-expanded="false"] svg+svg, #help[aria-expanded="true"] svg:first-child,
+#toggle[aria-label="Play"] svg+svg, #toggle[aria-label="Pause"] svg:first-child { display:none }
+main,aside { padding:12px 24px 24px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-size:25px; font-weight:650; line-height:1.2; letter-spacing:-.035em; text-wrap:balance }
+p { color:var(--soft); margin-top:7px; text-wrap:pretty; overflow-wrap:anywhere }
+section, #options:not(:empty), #done { margin-top:22px }
+button,input { min-height:46px; min-width:0; width:100%; border-radius:12px; font:inherit }
+button {
+  cursor:pointer; justify-content:center; font-size:15px; font-weight:630; letter-spacing:-.01em;
+  padding:10px 16px; gap:8px; background:var(--mint); color:#0b2726; border:0; overflow-wrap:anywhere;
+}
+button:hover { background:#aeffea }
+button:active { background:#76d5ba }
+button:disabled { opacity:.62; cursor:wait }
+.secondary, .secondary:active { background:#2b324e; color:var(--text) }
+.secondary:hover { background:#3b4568 }
+.quiet { background:transparent; color:var(--soft); min-height:36px; padding:6px; font-size:14px; font-weight:520 }
+.quiet:hover { color:var(--text); background:var(--panel) }
+#leave { margin:10px 0 -8px }
+#options button+button { margin-top:9px }
+button:focus-visible,input:focus-visible,summary:focus-visible,#link:focus-visible { outline:2px solid var(--mint); outline-offset:3px }
+.row { gap:10px }
+.space { justify-content:space-between; gap:8px }
+label { color:var(--text); font-size:14px; font-weight:560 }
+form { margin-top:21px }
+form label { display:flex; align-items:center; gap:12px; margin-bottom:16px; color:var(--soft); font-size:13px; font-weight:500 }
+form label::before,form label::after { content:""; flex:1; height:1px; background:var(--line) }
+input {
+  border:1px solid #49516e; background:#181d32; color:var(--text); padding:10px 12px;
+  font:500 14px/1.4 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.005em; text-transform:uppercase;
+}
+input::placeholder { font:400 14px system-ui,sans-serif; text-transform:none; color:#aab3cc; letter-spacing:0 }
+input[aria-invalid="true"] { border-color:var(--warning) }
+#join { width:auto; padding-inline:14px; white-space:nowrap; flex:none; font-size:14px }
+#input:not(:placeholder-shown) { font-size:clamp(12px,3.3vw,14px); padding-inline:10px }
+#setup:has(form[data-ready]) #create { background:#2b324e; color:var(--text) }
+#setup:has(form[data-ready]) #create:hover { background:#3b4568 }
+form[data-ready] #join { background:var(--mint); color:#0b2726 }
+form[data-ready] #join:hover { background:#aeffea }
+#code { margin:9px 0 14px; font-size:clamp(15px,4.6vw,19px); padding:15px 6px; border-color:var(--line); letter-spacing:.02em; text-align:center; background:var(--panel) }
+#manualLink { font-size:12px; text-transform:none; margin-top:8px }
+#dismiss { margin:10px 0 -8px }
+#expiry { margin-top:9px; text-align:center; font-variant-numeric:tabular-nums; color:var(--soft); font-size:13px }
+#expiry[data-soon], #error { color:var(--warning) }
+#error { margin-top:14px; font-size:14px }
+#number {
+  display:block; background:var(--panel); padding:13px 6px;
+  color:var(--mint); border-radius:14px; text-align:center;
+  font:600 38px/1.35 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.075em; word-spacing:.14em;
+}
+#decision { margin-top:18px }
+#decision button { flex:1; padding-inline:8px }
+#decision #approve { flex:1.45 }
+#destination { margin-top:16px; color:var(--soft); font-size:13px }
+#link { display:block; background:var(--panel); color:var(--text); padding:10px 12px; border-radius:10px; margin-top:6px; max-height:86px; overflow:auto; overflow-wrap:anywhere; user-select:all }
+#paired label { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px }
+time { font-size:14px; font-variant-numeric:tabular-nums; font-weight:560; color:var(--mint) }
+#theirs { color:var(--iris) }
+progress { width:100%; height:6px; border:0; display:block; border-radius:4px; overflow:hidden }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:var(--mint); border-radius:4px }
+#remote::-webkit-progress-value { background:var(--iris) }
+progress+label { margin-top:16px }
+.transport { justify-content:center; gap:22px; margin:24px 0 4px }
+.transport button { width:46px; height:46px; border-radius:50%; padding:0 }
+.transport svg { width:27px; height:27px }
+.transport text { font:650 12px system-ui,sans-serif; text-anchor:middle; stroke:none; fill:currentColor }
+#back,#forward { background:transparent; color:var(--text) }
+#toggle { width:56px; height:56px }
+#toggle svg { fill:currentColor; stroke:none }
+#paired:not([hidden])+#options:not(:empty) { margin-top:16px }
+#paired:not([hidden])+#options button { background:var(--panel); color:var(--text) }
+#paired:not([hidden])+#options button:hover { background:var(--line) }
+aside p { margin-top:4px; line-height:1.42 }
+aside h3 { font-weight:620; font-size:15px; margin-top:16px }
+aside b { font-weight:560; color:var(--text) }
+#fallback[open] { margin-top:10px }
+#fallback summary { color:var(--soft); text-align:center }
+#fallback #code { margin:8px 0; padding:8px }
+#fallback #copy { min-height:38px; padding:6px }
+html.invite-page { min-height:100%; display:grid; place-items:center; background:#0a0d19 }
+.invite-page body { border-radius:20px; background:var(--ink); overflow:hidden; box-shadow:0 14px 48px #06081599 }
+.invite-page header { border-radius:20px 20px 0 0 }
+details { margin-top:15px; padding-top:12px; border-top:1px solid var(--line) }
+summary { font-weight:560; color:var(--mint); cursor:pointer }
+@media(min-width:320px) and (max-width:399px) {
+  body { width:100vw; min-width:320px }
+  main,aside { padding-inline:16px }
+  #setup .row { flex-wrap:wrap }
+  #join { width:100% }
+}
+@media(forced-colors:active) { button, input, #number { border:1px solid ButtonText } }
+
+.check { display:flex; align-items:center; gap:8px; margin:12px 0; font-size:13px; color:var(--soft); cursor:pointer }
+.check input { min-height:0; width:17px; height:17px; padding:0; margin:0; accent-color:var(--mint) }
+#members { list-style:none; padding:0; margin:8px 0 }
+#members li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0; font-size:13px; color:var(--soft) }
+#members li button { width:auto; min-height:30px; padding:4px 8px; font-size:12px }
+#hostSettings button { margin-top:8px }
+
+#groupTime { margin-bottom:8px; font-weight:560 }
+#partyDetails[open] { margin-top:12px }
+#app:has(#partyDetails[open]:not([hidden])) :is(#paired,#options,#detail) {display:none}
+#members {padding-right:4px}
+#members li {padding-block:2px}
+#members .condition {text-align:right}
+#members .condition {margin-left:auto; color:var(--soft); font-size:12px}
+#members li>span:first-child {color:var(--text); min-width:0; overflow-wrap:anywhere}
+#members small {display:inline-block; margin-inline-start:7px; color:var(--soft); font-size:12px}
+#members button.editName {color:var(--mint)}
+#members button {flex:none}
+#members .condition {min-width:0}
+#nameField {margin-top:16px}
+#nameField label {display:flex; align-items:center; justify-content:space-between; margin-bottom:7px}
+#nameField label span {color:var(--soft); font-size:12px; font-weight:400}
+#nameField:not([hidden]) + #setup, #nameField:not([hidden]) ~ #invitation {margin-top:12px}
+input.personal {font:inherit; text-transform:none}
+#renamePanel {margin-top:14px}
+#renamePanel .row {margin-top:6px; gap:6px}
+#renamePanel button {min-width:auto; padding:8px 10px; font-size:13px}
+#role, #localName, #remoteName, #title {overflow-wrap:anywhere}
+time {flex-shrink:0}
+#partyDetails[open] #members {max-height:278px; overflow-y:auto}
+#partyDetails:has(#renamePanel:not([hidden])) #members {max-height:190px}
+#members li:has(button) .condition {margin-right:5px}
+#members button {color:var(--warning)}
+#hostSettings button {margin:0}
+#hostSettings .row button {flex:1; padding:6px 9px; font-size:13px; min-height:38px}
+#groupChoice {margin:0 0 16px; font-size:14px}
+#liveInvite #fallback {margin-top:8px; padding-top:6px}
+#liveInvite #expiry {margin-top:6px}

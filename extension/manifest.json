@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "WatchPair",
+  "description": "Watch videos together with up to eight people. Keep playback in sync across browsers.",
+  "version": "3.0.3",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "offscreen", "scripting"],
+  "host_permissions": ["https://watchpair.invalid/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "icons": {"16":"16.png","32":"32.png","48":"48.png","128":"128.png"},
+  "action": {"default_popup": "popup.html", "default_title": "WatchPair"},
+  "background": {"service_worker": "badge.js"}
+}
