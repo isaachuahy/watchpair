@@ -1,11 +1,12 @@
 # WatchPair 3.0.3
 
-## Install
+## Installation
 
-Each viewer needs desktop Chrome or Chromium 116 or later, an internet connection and access to the same seekable HTML5 video. Each browser plays its own copy. Live streams and local files aren’t supported.
+- **Browser** · Use Google Chrome or Chromium 116+ on desktop. Microsoft Edge, Brave and Opera also use Chromium, but we haven’t tested WatchPair in those browsers.
+- **Video** · Choose a video on **YouTube**, **Vimeo**, or another video streaming website with an HTML5 player. Everyone needs to be able to open the same video, pause it and skip ahead. Each browser streams its own copy. Live streams and local files aren’t supported.
 
 1. Extract the ZIP and keep the folder on your computer.
-2. Open `chrome://extensions` and turn on **Developer mode**.
+2. Open your browser’s Extensions page (`chrome://extensions` in Chrome) and turn on **Developer mode**.
 3. Select **Load unpacked** and choose the folder containing `manifest.json`.
 4. Pin WatchPair from the Extensions menu.
 
