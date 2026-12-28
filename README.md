@@ -5,7 +5,7 @@
 <p align="center">
   <strong><a href="https://github.com/isaachuahy/watchpair/releases/download/v3.0.3/WatchPair-v3.0.3.zip">Download WatchPair v3.0.3 (.zip)</a></strong>
   &nbsp; · &nbsp; <a href="extension/README.md#troubleshooting">Troubleshooting</a>
-  &nbsp; · &nbsp; <a href="extension/README.md#privacy">Privacy</a>
+  &nbsp; · &nbsp; <a href="PRIVACY.md">Privacy</a>
 </p>
 
 ## Installation
